@@ -10,3 +10,6 @@
 
 script.js заменить три строки в массиве CATALOG:
 name — название, price — цена, feature — характеристика.
+
+python -B -m http.server 8000 --bind 127.0.0.1
+http://127.0.0
