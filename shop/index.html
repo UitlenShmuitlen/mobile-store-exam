@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мобильный магазин</title>
+<link rel="stylesheet" href="style.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#EEF4FC;color:#1a1a1a}
+.app{width:100%;max-width:420px;margin:0 auto;min-height:100vh;background:#fff;padding:16px}
+h1{font-size:20px;margin:0 0 12px}
+#selectedBar{background:#EEF4FC;border:1px solid #b6cdf5;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:14px;min-height:44px}
+#selectedBar b{display:block;font-size:15px}
+#catalog{display:flex;flex-direction:column;gap:10px}
+.item{display:flex;justify-content:space-between;align-items:center;border:1px solid #d7dbe3;border-radius:10px;padding:12px 14px;cursor:pointer;background:#fff}
+.item:hover{background:#f7f9ff}.item .name{font-weight:bold}.item .price{color:#245A91;font-weight:bold}
+#card{display:none}#card h2{font-size:19px;margin:10px 0}
+#card .price{font-size:18px;color:#245A91;font-weight:bold}
+#card .feature{background:#f5f6fa;border-radius:8px;padding:10px 12px;margin:12px 0;font-size:14px}
+button{width:100%;border:none;border-radius:10px;padding:12px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:8px}
+.blue{background:#245A91;color:#fff}.gray{background:#e7e9ef;color:#19324D}.hidden{display:none}
+.cart-link{display:block;text-align:center;margin-top:16px;padding:12px;border-radius:10px;background:#f0f2f7;color:#0b57d0;font-weight:bold;text-decoration:none}
+.cart-link:hover{background:#e3e8f5}
+@media(min-width:700px){body{padding:24px}.app{max-width:900px;padding:24px;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.06)}h1{font-size:24px;margin-bottom:18px}#catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.item{flex-direction:column;align-items:flex-start;gap:8px;padding:16px}.item .price{font-size:17px}#card{max-width:520px;margin:0 auto}.cart-link{max-width:320px;margin-left:auto;margin-right:auto}}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#245A91">
+</head>
+<body>
+<div class="app">
+  <h1>Мобильный магазин</h1>
+  <div id="selectedBar">Товар не выбран</div>
+  <div id="catalog"></div>
+  <div id="card">
+    <button class="gray" id="backBtn">← Назад в каталог</button>
+    <h2 id="cardName"></h2>
+    <div class="price" id="cardPrice"></div>
+    <div class="feature" id="cardFeature"></div>
+    <button class="blue" id="selectBtn">Выбрать</button>
+    <button class="blue" id="buyBtn">Добавить в корзину</button>
+  </div>
+  <a class="cart-link" href="cart.html">Корзина (<span id="cartCount">0</span>)</a>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мобильный магазин — книги</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="app">
+  <h1>Мобильный магазин</h1>
+  <div id="selectedBar">Товар не выбран</div>
+  <div id="catalog"></div>
+  <div id="card">
+    <button class="gray" id="backBtn">← Назад в каталог</button>
+    <h2 id="cardName"></h2>
+    <div class="price" id="cardPrice"></div>
+    <div class="feature" id="cardFeature"></div>
+    <button class="blue" id="selectBtn">Выбрать</button>
+    <button class="blue" id="buyBtn">Добавить в корзину</button>
+  </div>
+  <a class="cart-link" href="../cart.html">Корзина (<span id="cartCount">0</span>)</a>
+</div>
+
+<script>
+/* ===== ТОВАРЫ ЭТОГО БИЛЕТА ===== */
+const CATALOG = [
+  { name: "Футболка", price: 790,  feature: "Размер: M" },
+  { name: "Худи",     price: 1990, feature: "Размер: L" },
+  { name: "Рубашка",  price: 1490, feature: "Размер: XL" }
+];
+/* ================================ */
+
+let selectedIndex = null;
+let openedIndex = null;
+
+const catalogEl   = document.getElementById("catalog");
+const cardEl      = document.getElementById("card");
+const selectedBar = document.getElementById("selectedBar");
+const cartCountEl = document.getElementById("cartCount");
+
+function getCart() {
+  const data = localStorage.getItem("cart");
+  if (!data) return [];
+  return JSON.parse(data);
+}
+function saveCart(cart) {
+  localStorage.setItem("cart", JSON.stringify(cart));
+}
+function updateCartCount() {
+  cartCountEl.textContent = getCart().length;
+}
+
+function renderCatalog() {
+  catalogEl.innerHTML = "";
+  for (let i = 0; i < CATALOG.length; i++) {
+    const item = CATALOG[i];
+    const div = document.createElement("div");
+    div.className = "item";
+
+    const nameSpan = document.createElement("span");
+    nameSpan.className = "name";
+    nameSpan.textContent = item.name;
+
+    const priceSpan = document.createElement("span");
+    priceSpan.className = "price";
+    priceSpan.textContent = item.price + " ₽";
+
+    div.appendChild(nameSpan);
+    div.appendChild(priceSpan);
+    div.onclick = function () { openCard(i); };
+    catalogEl.appendChild(div);
+  }
+}
+
+function renderSelected() {
+  if (selectedIndex === null) {
+    selectedBar.textContent = "Товар не выбран";
+  } else {
+    const item = CATALOG[selectedIndex];
+    selectedBar.innerHTML = "<b>Выбрано: " + item.name + "</b>" + item.price + " ₽";
+  }
+}
+
+function openCard(i) {
+  openedIndex = i;
+  const item = CATALOG[i];
+  document.getElementById("cardName").textContent    = item.name;
+  document.getElementById("cardPrice").textContent   = item.price + " ₽";
+  document.getElementById("cardFeature").textContent = item.feature;
+  catalogEl.classList.add("hidden");
+  cardEl.style.display = "block";
+}
+
+function backToCatalog() {
+  cardEl.style.display = "none";
+  catalogEl.classList.remove("hidden");
+}
+
+document.getElementById("selectBtn").onclick = function () {
+  selectedIndex = openedIndex;
+  renderSelected();
+  backToCatalog();
+};
+
+document.getElementById("buyBtn").onclick = function () {
+  const item = CATALOG[openedIndex];
+  const cart = getCart();
+  cart.push({ name: item.name, price: item.price });
+  saveCart(cart);
+  updateCartCount();
+  backToCatalog();
+};
+
+document.getElementById("backBtn").onclick = backToCatalog;
+
+renderCatalog();
+renderSelected();
+updateCartCount();
+</script>
+</body>
+</html>
